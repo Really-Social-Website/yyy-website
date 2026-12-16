@@ -1,0 +1,755 @@
+<html>
+    <head>
+        <style>
+            html, body {
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            :root {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            * {
+                box-sizing: border-box;
+                -webkit-font-smoothing: inherit;
+            }
+
+            h1, h2, h3, h4, h5, h6, p, figure {
+                margin: 0;
+            }
+
+            body, input, textarea, select, button {
+                font-size: 12px;
+                font-family: sans-serif;
+            }
+        </style>
+    </head>
+    <body>
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>World Young Chef Young Waiter Young Mixologist — Homepage Globe</title>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<style>
+:root {
+    --brand-electric: #0c2cfd; --brand-bright: #0800f5; --brand-deep: #0001cd;
+    --white: #ffffff; --cyan: #66f7ff; --glass: rgba(2,8,53,.76);
+    --glass-soft: rgba(5,12,72,.48); --border: rgba(255,255,255,.19); --shadow: rgba(0,0,68,.48);
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #01031a !important; }
+body { position: relative; display: flex; align-items: center; justify-content: center; color: var(--white); font-family: Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; touch-action: manipulation; }
+button, select { font: inherit; }
+#globe-shell { position: relative; width: min(100vw,calc(100vh * 16 / 9),1920px); height: min(100vh,calc(100vw * 9 / 16),1080px); max-width: 1920px; max-height: 1080px; aspect-ratio: 16 / 9; isolation: isolate; background: radial-gradient(circle at 50% 48%,rgba(18,44,170,.34) 0%,rgba(5,14,74,.22) 34%,rgba(1,3,26,.96) 78%),linear-gradient(180deg,#071146 0%,#020521 56%,#01031a 100%); overflow: hidden; }
+#globe-shell::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 68% 50%,rgba(12,44,253,.20),transparent 28%),radial-gradient(circle at 32% 28%,rgba(102,247,255,.06),transparent 22%); }
+#globe-canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; display: block; background: transparent !important; cursor: grab; outline: none; touch-action: none; }
+#globe-canvas.is-dragging { cursor: grabbing; }
+.top-controls { position: absolute; z-index: 20; top: max(18px,env(safe-area-inset-top)); left: 50%; width: min(92vw,390px); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+.select-wrap { position: relative; flex: 1; min-width: 0; }
+.select-wrap::after { content: ""; position: absolute; right: 17px; top: 50%; width: 8px; height: 8px; border-right: 1.5px solid rgba(255,255,255,.88); border-bottom: 1.5px solid rgba(255,255,255,.88); transform: translateY(-68%) rotate(45deg); pointer-events: none; }
+#country-select,.control-button { height: 48px; border: 1px solid var(--border); background: linear-gradient(135deg,rgba(8,20,86,.74),rgba(1,3,32,.66)); color: var(--white); box-shadow: 0 16px 45px rgba(0,0,80,.26),inset 0 1px 0 rgba(255,255,255,.10); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%); }
+#country-select { width: 100%; appearance: none; border-radius: 999px; padding: 0 45px 0 18px; font-size: 12px; line-height: 1; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; outline: none; cursor: pointer; }
+#country-select option { color: #07124e; background: #ffffff; }
+#country-select:focus-visible,.control-button:focus-visible,.close-button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.control-button { flex: 0 0 48px; width: 48px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer; transition: transform .25s ease,background .25s ease,border-color .25s ease; }
+.control-button:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.36); background: linear-gradient(135deg,rgba(12,44,253,.9),rgba(0,1,205,.75)); }
+.control-button svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; fill: none; }
+.homepage-info { --card-rotate-x: 0deg; --card-rotate-y: 0deg; --spot-x: 50%; --spot-y: 50%; position: absolute; z-index: 18; left: clamp(22px,4.3vw,78px); bottom: clamp(36px,8vh,96px); width: min(430px,calc(100vw - 44px)); padding: 22px 24px 23px; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: radial-gradient(circle at var(--spot-x) var(--spot-y),rgba(77,152,255,.22),transparent 34%),linear-gradient(145deg,rgba(8,22,110,.86),rgba(1,5,38,.86)); box-shadow: 0 24px 70px rgba(0,0,52,.38),inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter: blur(16px) saturate(130%); -webkit-backdrop-filter: blur(16px) saturate(130%); pointer-events: auto; cursor: pointer; overflow: hidden; isolation: isolate; transform-style: preserve-3d; transform: perspective(850px) rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y)) translateZ(0); transition: transform .18s ease-out,opacity .28s ease,visibility .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease; will-change: transform; outline: none; }
+.homepage-info:hover,.homepage-info:focus-visible,.homepage-info.is-active { border-color: rgba(102,247,255,.52); box-shadow: 0 30px 86px rgba(0,22,120,.48),0 0 0 1px rgba(102,247,255,.08),inset 0 1px 0 rgba(255,255,255,.12); }
+.homepage-info:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+.homepage-info.is-obscured { opacity: 0; visibility: hidden; pointer-events: none; }
+.homepage-info::before { content: ""; position: absolute; z-index: 0; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 18px 0 0 18px; background: linear-gradient(180deg,var(--cyan),var(--brand-electric)); box-shadow: 0 0 22px rgba(102,247,255,.42); transition: width .28s ease,opacity .28s ease,box-shadow .28s ease; }
+.homepage-info:hover::before,.homepage-info:focus-visible::before,.homepage-info.is-active::before { width: 6px; box-shadow: 0 0 30px rgba(102,247,255,.72); }
+.homepage-info::after { content: ""; position: absolute; z-index: 0; inset: -40% -20%; background: linear-gradient(105deg,transparent 35%,rgba(255,255,255,.11) 48%,transparent 61%); transform: translateX(-65%) rotate(4deg); opacity: 0; pointer-events: none; }
+.homepage-info:hover::after,.homepage-info:focus-visible::after,.homepage-info.is-active::after { opacity: 1; animation: homepageCardSweep 1.15s cubic-bezier(.2,.7,.2,1) both; }
+.homepage-info > * { position: relative; z-index: 1; transform: translateZ(20px); }
+.homepage-info__kicker,.homepage-info__title,.homepage-info__copy { transition: transform .28s cubic-bezier(.2,.75,.2,1),letter-spacing .28s ease,color .28s ease; }
+.homepage-info:hover .homepage-info__kicker,.homepage-info:focus-visible .homepage-info__kicker,.homepage-info.is-active .homepage-info__kicker { transform: translate3d(4px,-1px,0); letter-spacing: .22em; }
+.homepage-info:hover .homepage-info__title,.homepage-info:focus-visible .homepage-info__title,.homepage-info.is-active .homepage-info__title { transform: translate3d(5px,0,0); }
+.homepage-info:hover .homepage-info__copy,.homepage-info:focus-visible .homepage-info__copy,.homepage-info.is-active .homepage-info__copy { transform: translate3d(4px,2px,0); color: rgba(255,255,255,.88); }
+.homepage-info__ripple { position: absolute; z-index: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 1px solid rgba(102,247,255,.82); border-radius: 50%; background: rgba(12,44,253,.12); box-shadow: 0 0 26px rgba(102,247,255,.35); pointer-events: none; animation: homepageCardRipple .72s cubic-bezier(.17,.67,.27,1) forwards; }
+@keyframes homepageCardSweep { from { transform: translateX(-65%) rotate(4deg); } to { transform: translateX(72%) rotate(4deg); } }
+@keyframes homepageCardRipple { 0% { opacity: .9; transform: scale(.2); } 100% { opacity: 0; transform: scale(30); } }
+.homepage-info__kicker { margin: 0 0 10px; color: var(--cyan); font-size: 10px; line-height: 1; font-weight: 850; letter-spacing: .18em; text-transform: uppercase; }
+.homepage-info__title { margin: 0; max-width: 390px; color: #fff; font-size: clamp(22px,2.2vw,36px); line-height: .98; font-weight: 900; letter-spacing: -.04em; text-transform: uppercase; text-wrap: balance; }
+.homepage-info__copy { margin: 13px 0 0; max-width: 360px; color: rgba(255,255,255,.74); font-size: 12px; line-height: 1.5; font-weight: 520; }
+#country-card { position: absolute; z-index: 30; right: clamp(20px,4.5vw,78px); top: 50%; width: min(390px,calc(100vw - 40px)); max-height: calc(100vh - 52px); overflow: auto; padding: 25px 25px 23px; border: 1px solid rgba(255,255,255,.2); border-radius: 24px; background: linear-gradient(145deg,rgba(12,44,253,.23),rgba(0,1,65,.88) 58%,rgba(0,1,205,.56)); box-shadow: 0 34px 90px rgba(0,0,70,.43),inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(255,255,255,.05); backdrop-filter: blur(24px) saturate(145%); -webkit-backdrop-filter: blur(24px) saturate(145%); transform: translate3d(32px,-50%,0) scale(.96); transform-origin: center right; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .42s cubic-bezier(.2,.8,.2,1),transform .52s cubic-bezier(.2,.8,.2,1),visibility 0s linear .52s; }
+#country-card.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translate3d(0,-50%,0) scale(1); transition-delay: 0s; }
+#country-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 18% 0%,rgba(102,247,255,.16),transparent 34%),linear-gradient(115deg,rgba(255,255,255,.09),transparent 24%); pointer-events: none; }
+.card-content { position: relative; z-index: 1; }
+.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 42px 15px 0; color: rgba(255,255,255,.66); font-size: 10px; line-height: 1.3; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 23px; height: 1px; background: linear-gradient(90deg,var(--cyan),transparent); }
+#country-name { margin: 0 42px 14px 0; max-width: 310px; color: #fff; font-size: clamp(34px,4.2vw,55px); line-height: .92; font-weight: 900; letter-spacing: -.055em; text-transform: uppercase; text-wrap: balance; }
+.date-block { margin: 0 0 19px; padding: 14px 16px; border: 1px solid rgba(102,247,255,.22); border-radius: 15px; background: rgba(5,15,91,.44); }
+.date-label { display: block; margin-bottom: 5px; color: rgba(255,255,255,.60); font-size: 9px; line-height: 1; font-weight: 850; letter-spacing: .17em; text-transform: uppercase; }
+#country-date { display: block; color: var(--cyan); font-size: 16px; line-height: 1.22; font-weight: 820; letter-spacing: -.01em; }
+#country-description,#country-follow { margin: 0; color: rgba(255,255,255,.84); font-size: 13.5px; line-height: 1.58; font-weight: 470; }
+#country-follow { margin-top: 11px; color: rgba(255,255,255,.62); }
+.close-button { position: absolute; z-index: 2; right: 17px; top: 17px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.17); border-radius: 50%; background: rgba(255,255,255,.07); color: #fff; cursor: pointer; transition: transform .24s ease,background .24s ease; }
+.close-button:hover { transform: rotate(90deg); background: rgba(255,255,255,.14); }
+.close-button svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; }
+#hover-label { position: absolute; z-index: 25; left: 0; top: 0; padding: 8px 11px 8px 12px; border: 1px solid rgba(255,255,255,.20); border-radius: 999px; background: rgba(2,8,60,.72); color: #fff; box-shadow: 0 12px 32px rgba(0,0,65,.28); backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px); font-size: 10px; line-height: 1; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; transform: translate(-50%,-135%) scale(.94); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .18s ease,transform .18s ease,visibility 0s linear .18s; }
+#hover-label.is-visible { opacity: 1; visibility: visible; transform: translate(-50%,-145%) scale(1); transition-delay: 0s; }
+.interaction-hint { position: absolute; z-index: 16; left: 50%; bottom: max(18px,env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 9px; color: rgba(255,255,255,.56); font-size: 9px; font-weight: 780; letter-spacing: .15em; text-transform: uppercase; white-space: nowrap; pointer-events: none; opacity: 1; transition: opacity .5s ease; }
+.interaction-hint.is-hidden { opacity: 0; }
+.hint-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px rgba(102,247,255,.9); }
+.loading-state { position: absolute; z-index: 40; inset: 0; display: grid; place-items: center; pointer-events: none; color: rgba(255,255,255,.65); font-size: 9px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; transition: opacity .55s ease,visibility .55s ease; }
+.loading-state.is-hidden { opacity: 0; visibility: hidden; }
+.loader-ring { width: 36px; height: 36px; margin: 0 auto 13px; border: 1px solid rgba(255,255,255,.16); border-top-color: var(--cyan); border-radius: 50%; animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 900px) {
+    html,body { height: 100%; min-height: 100%; }
+    body { display: block; }
+    #globe-shell { width: 100%; height: 100%; max-width: none; max-height: none; aspect-ratio: auto; }
+    #globe-canvas { top: 60px; bottom: 224px; height: auto; }
+    .top-controls { top: max(12px,env(safe-area-inset-top)); width: min(calc(100% - 24px),520px); }
+    .homepage-info { left: 14px; right: 14px; bottom: max(14px,env(safe-area-inset-bottom)); width: auto; padding: 16px 18px 17px; border-radius: 16px; }
+    .homepage-info::before { border-radius: 16px 0 0 16px; }
+    .homepage-info__kicker { margin-bottom: 8px; font-size: 9px; }
+    .homepage-info__title { max-width: none; font-size: clamp(22px,6vw,32px); line-height: .98; }
+    .homepage-info__copy { margin-top: 10px; max-width: none; font-size: 11.5px; line-height: 1.42; }
+    #country-card { right: 50%; top: auto; bottom: max(14px,env(safe-area-inset-bottom)); width: min(520px,calc(100vw - 28px)); max-height: min(48%,390px); padding: 21px 22px 20px; border-radius: 21px; transform: translate3d(50%,28px,0) scale(.97); transform-origin: center bottom; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    #country-card.is-visible { transform: translate3d(50%,0,0) scale(1); }
+    #country-name { font-size: clamp(30px,8.6vw,46px); }
+    .interaction-hint { display: none; }
+}
+@media (max-width: 540px) {
+    #globe-canvas { top: 58px; bottom: 196px; }
+    .top-controls { width: calc(100% - 20px); }
+    #country-select,.control-button { height: 44px; }
+    .control-button { flex-basis: 44px; width: 44px; }
+    #country-select { padding: 0 39px 0 14px; font-size: 10px; letter-spacing: .09em; }
+    .select-wrap::after { right: 15px; }
+    .homepage-info { left: 10px; right: 10px; bottom: max(10px,env(safe-area-inset-bottom)); padding: 14px 15px 15px; border-radius: 14px; }
+    .homepage-info::before { border-radius: 14px 0 0 14px; }
+    .homepage-info__kicker { margin-bottom: 7px; font-size: 8px; letter-spacing: .16em; }
+    .homepage-info__title { font-size: clamp(18px,6.2vw,26px); line-height: 1; letter-spacing: -.035em; }
+    .homepage-info__copy { margin-top: 8px; font-size: 10.5px; line-height: 1.38; }
+    #country-card { bottom: max(10px,env(safe-area-inset-bottom)); width: calc(100vw - 20px); max-height: min(54%,410px); padding: 18px 18px 17px; border-radius: 18px; }
+    #country-description,#country-follow { font-size: 12.5px; line-height: 1.5; }
+    .date-block { margin-bottom: 15px; padding: 12px 14px; }
+}
+@media (max-width: 380px) {
+    #globe-canvas { top: 56px; bottom: 184px; }
+    .homepage-info { padding: 12px 13px 13px; }
+    .homepage-info__title { font-size: clamp(17px,6vw,22px); }
+    .homepage-info__copy { font-size: 10px; }
+    #country-name { font-size: clamp(28px,10vw,38px); }
+}
+@media (max-width: 540px) and (max-height: 650px) {
+    #globe-canvas { top: 54px; bottom: 172px; }
+    .homepage-info { padding-top: 11px; padding-bottom: 12px; }
+    .homepage-info__kicker { margin-bottom: 5px; }
+    .homepage-info__title { font-size: clamp(16px,5.7vw,22px); }
+    .homepage-info__copy { margin-top: 6px; font-size: 9.8px; }
+}
+@media (hover: none),(pointer: coarse) {
+    .homepage-info { transform: none; touch-action: manipulation; }
+    .homepage-info:active { transform: scale(.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet"><style>/* YYY site skin for the globe: Montserrat, flat electric blue, cyan headings, square corners */
+:root{--cyan:#00fefe;--brand-bright:#0800f5}
+body,button,select,#country-select{font-family:Montserrat,system-ui,sans-serif!important}
+
+/* intro box */
+.homepage-info{border-radius:0!important;border:0!important;background:#0800f5!important;box-shadow:0 24px 60px rgba(0,0,60,.45)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:26px 30px 28px!important}
+.homepage-info::before,.homepage-info::after,.homepage-info__ripple{display:none!important}
+.homepage-info > *{margin-left:0!important}
+.homepage-info__kicker{color:var(--cyan)!important;font-size:12px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase;margin-bottom:12px!important}
+.homepage-info__title{font-weight:800!important;letter-spacing:0!important;line-height:1.05!important;text-transform:uppercase}
+.homepage-info__copy{color:#fff!important;font-size:14px!important;font-weight:500!important;opacity:.9}
+.homepage-info .cornersq{position:absolute;right:0;bottom:0;width:26px;height:26px;background:var(--cyan)}
+.homepage-info:hover,.homepage-info.is-active,.homepage-info:focus-visible{background:#1a12ff!important;transform:none!important}
+
+/* country card */
+#country-card{border-radius:0!important;border:0!important;background:#0800f5!important;box-shadow:0 24px 60px rgba(0,0,60,.45)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:28px 28px 26px!important}
+#country-card::before{display:none!important}
+.eyebrow{color:#fff!important;font-size:12px!important;letter-spacing:.04em!important;font-weight:700!important}
+.eyebrow::before{width:18px!important;height:18px!important;background:var(--cyan)!important}
+#country-name{color:var(--cyan)!important;font-weight:800!important;letter-spacing:0!important;line-height:1!important}
+.date-block{border:0!important;border-radius:0!important;background:#fff!important;padding:12px 14px!important}
+.date-label{color:#0800f5!important;opacity:.75;letter-spacing:.04em!important;font-weight:700!important}
+#country-date{color:#0800f5!important;font-weight:800!important}
+#country-description,#country-follow{color:#fff!important;font-weight:500!important}
+#country-follow{opacity:.8}
+.close-button{border-radius:0!important;border:0!important;background:#fff!important;color:#0800f5!important}
+.close-button:hover{background:var(--cyan)!important;transform:none!important}
+
+/* controls */
+#country-select,.control-button{border-radius:0!important;border:0!important;background:#0800f5!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;font-weight:700!important;letter-spacing:.04em!important}
+.control-button:hover{background:#1a12ff!important}
+#country-select option{background:#0800f5;color:#fff}
+#country-select:focus-visible,.control-button:focus-visible,.close-button:focus-visible{outline:2px solid var(--cyan)!important;outline-offset:2px}
+
+/* small labels */
+#hover-label{border-radius:0!important;border:0!important;background:#0800f5!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;letter-spacing:.04em!important;font-weight:700!important}
+.interaction-hint,.loading-state{letter-spacing:.06em!important;font-weight:600!important}
+.hint-dot{border-radius:0!important;box-shadow:none!important}
+
+/* seamless frame: the glow is drawn on the whole page and fades to the same navy as the section around the globe */
+html,body{background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(18,44,170,.30),rgba(1,3,26,0) 100%),#01031a!important}
+#globe-shell{background:transparent!important}
+
+/* keep the globe clear of the instructions: globe area stops 56px short of the bottom, instructions sit in that strip */
+body{align-items:flex-start!important}
+@media (min-width:901px){#globe-shell{width:min(100vw,calc((100vh - 64px) * 16 / 9))!important;height:min(calc(100vh - 64px),calc(100vw * 9 / 16))!important;aspect-ratio:auto!important}}
+.interaction-hint{position:fixed!important;bottom:26px!important}
+
+/* branded country list (desktop) */
+.cc-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:#fff;border-top:3px solid var(--cyan);box-shadow:0 18px 40px rgba(0,0,60,.45);max-height:min(60vh,420px);overflow:auto;padding:6px 0;display:none}
+.cc-list.open{display:block}
+.cc-list button{display:block;width:100%;text-align:left;border:0;background:none;color:#0800f5;font:600 14px/1.2 Montserrat,system-ui,sans-serif;padding:11px 20px;cursor:pointer}
+.cc-list button:hover{background:#0800f5;color:#fff}
+.cc-list button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.cc-list button:focus:not(:focus-visible){outline:none}
+.cc-list button[aria-selected=true]{font-weight:800}
+.cc-list button[aria-selected=true]::after{content:"";display:inline-block;width:8px;height:8px;background:var(--cyan);margin-left:10px;vertical-align:middle}
+.select-wrap.cc-open::after{transform:translateY(-25%) rotate(225deg)}
+</style></head>
+<body>
+<main id="globe-shell" aria-label="Interactive 2026–2027 competition locations globe">
+    <canvas id="globe-canvas" aria-label="Drag to rotate the globe. Select a glowing country marker for event details." tabindex="0"></canvas>
+    <section class="homepage-info" id="homepage-info" role="button" tabindex="0" aria-label="Global stage introduction. Press Enter or Space to animate the globe.">
+        <p class="homepage-info__kicker">The global stage</p>
+        <h1 class="homepage-info__title">The global stage for the next generation of hospitality talent</h1>
+        <p class="homepage-info__copy">The world’s best young talent. One global stage.</p><span class="cornersq" aria-hidden="true"></span>
+    </section>
+    <div class="top-controls" aria-label="Globe controls">
+        <div class="select-wrap"><select id="country-select" aria-label="Choose a country"><option value="">Choose a country</option></select></div>
+        <button id="reset-button" class="control-button" type="button" aria-label="Reset globe view" title="Reset globe view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9A8 8 0 1 1 5 16.2" /><path d="M4.5 4.5V9H9" /></svg></button>
+    </div>
+    <aside id="country-card" aria-live="polite" aria-hidden="true">
+        <button id="close-card" class="close-button" type="button" aria-label="Close country details"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg></button>
+        <div class="card-content">
+            <p class="eyebrow">2026 Competition</p>
+            <h2 id="country-name"></h2>
+            <div class="date-block"><span class="date-label">Competition Date</span><strong id="country-date"></strong></div>
+            <p id="country-description"></p><p id="country-follow"></p>
+        </div>
+    </aside>
+    <div id="hover-label" role="tooltip"></div>
+    <div class="interaction-hint" aria-hidden="true"><span>Drag to rotate</span><span class="hint-dot"></span><span>Select a marker</span></div>
+    <div class="loading-state" id="loading-state" aria-hidden="true"><div><div class="loader-ring"></div><div>Loading globe</div></div></div>
+</main>
+<script>
+(() => {
+    'use strict';
+    const COUNTRY_DATA = [
+        {
+            name: 'USA', lat: 39.8283, lon: -98.5795,
+            date: 'Late August / Early September 2026',
+            description: 'The USA edition of World Young Chef Young Waiter Young Mixologist took place in late August / early September 2026.',
+            follow: 'Follow our social channels for details on when applications open and how you can compete for the opportunity to represent the USA at the World Finals.'
+        },
+        {
+            name: 'Cayman Islands', lat: 19.3133, lon: -81.2546,
+            date: '1–3 September 2026',
+            description: 'The Cayman Islands edition of World Young Chef Young Waiter Young Mixologist took place from 1–3 September 2026.',
+            follow: 'Follow our social channels for details on when applications open and how you can compete for the opportunity to represent the Cayman Islands at the World Finals.'
+        },
+        {
+            name: 'India', lat: 20.5937, lon: 78.9629,
+            date: '5 October 2026',
+            description: 'The India edition of World Young Chef Young Waiter Young Mixologist took place on 5 October 2026.',
+            follow: 'Follow our social channels for details on when applications open and how you can compete for the opportunity to represent India at the World Finals.'
+        },
+        {
+            name: 'England', lat: 51.5017, lon: -0.1517,
+            date: 'June 2026 | The Peninsula London',
+            description: 'The England edition of World Young Chef Young Waiter Young Mixologist took place in June 2026 at The Peninsula London.',
+            follow: 'Follow our social channels for news of the next England competition.'
+        },
+        {
+            name: 'Wales', lat: 52.1307, lon: -3.7837,
+            date: '5 October 2026',
+            description: 'The Wales edition of World Young Chef Young Waiter Young Mixologist took place on 5 October 2026.',
+            follow: 'Follow our social channels for details on when applications open and how you can compete for the opportunity to represent Wales at the World Finals.'
+        },
+        {
+            name: 'Monaco', lat: 43.7384, lon: 7.4246,
+            date: '8 October 2026',
+            description: 'The Monaco edition of World Young Chef Young Waiter Young Mixologist took place on 8 October 2026.',
+            follow: 'Follow our social channels for details on when applications open and how you can compete for the opportunity to represent Monaco at the World Finals.'
+        },
+        {
+            name: 'Azerbaijan', lat: 40.1431, lon: 47.5769,
+            date: 'Mid October 2026',
+            description: 'The Azerbaijan edition of World Young Chef Young Waiter Young Mixologist took place in mid October 2026.',
+            follow: 'Follow our social channels for details on when applications open and how you can compete for the opportunity to represent Azerbaijan at the World Finals.'
+        },
+        {
+            name: 'Singapore', lat: 1.3521, lon: 103.8198,
+            date: '2 November 2026',
+            description: 'The Singapore edition of World Young Chef Young Waiter Young Mixologist will take place on 2 November 2026.',
+            follow: 'Follow our social channels for details on when applications open and how you can compete for the opportunity to represent Singapore at the World Finals.'
+        },
+        {
+            name: 'Hong Kong', lat: 22.3193, lon: 114.1694,
+            date: '9 November 2026',
+            description: 'The Hong Kong edition of World Young Chef Young Waiter Young Mixologist took place on 9 November 2026.',
+            follow: 'Follow our social channels for details on when applications open and how you can compete for the opportunity to represent Hong Kong at the World Finals.'
+        },
+        {
+            name: 'Malaysia', lat: 4.2105, lon: 101.9758,
+            year: 2027,
+            date: '9th January 2027 | Taylors Culinary Institute',
+            description: 'The Malaysia edition of World Young Chef Young Waiter Young Mixologist will take place on 9th January 2027 at Taylors Culinary Institute.',
+            follow: 'Follow our social channels for details on when applications open and how you can compete for the opportunity to represent Malaysia at the World Finals.'
+        },
+        {
+            name: 'Malta', lat: 35.9375, lon: 14.3754,
+            date: 'Late November 2026',
+            description: 'The Malta edition of World Young Chef Young Waiter Young Mixologist took place in late November 2026.',
+            follow: 'Follow our social channels for details on when applications open and how you can compete for the opportunity to represent Malta at the World Finals.'
+        },
+        {
+            name: 'Dubai', lat: 25.2118, lon: 55.2806,
+            date: '25–26 January 2027 | Dubai International Financial Centre',
+            description: 'World Young Chef Young Waiter Young Mixologist is coming to Dubai. Celebrating the talent, creativity and ambition shaping the city’s hospitality industry, the inaugural WorldYYY Dubai championship will bring together young chefs, waiters and mixologists for two days of connection, inspiration and competition.',
+            follow: 'From the kitchen to front of house and behind the bar, this is an opportunity to demonstrate your skills, meet established industry professionals and take the next step in your hospitality career.'
+        }
+    ];
+    const shell = document.getElementById('globe-shell');
+    const canvas = document.getElementById('globe-canvas');
+    const countrySelect = document.getElementById('country-select');
+    const resetButton = document.getElementById('reset-button');
+    const card = document.getElementById('country-card');
+    const closeCardButton = document.getElementById('close-card');
+    const countryName = document.getElementById('country-name');
+    const countryDate = document.getElementById('country-date');
+    const countryDescription = document.getElementById('country-description');
+    const countryFollow = document.getElementById('country-follow');
+    const hoverLabel = document.getElementById('hover-label');
+    const interactionHint = document.querySelector('.interaction-hint');
+    const loadingState = document.getElementById('loading-state');
+    const homepageInfo = document.getElementById('homepage-info');
+    let scene, camera, renderer, globeGroup, earth, atmosphere, gridSphere, starGroup, markerGroup, clock, raycaster, pointer;
+    const clickableMarkers = [];
+    const markerEntries = new Map();
+    let hoveredMarker = null, selectedMarker = null, targetQuaternion = null, isFocusing = false, focusProgress = 0, focusStartQuaternion = null;
+    let isDragging = false, hasDragged = false, pointerDown = false, activePointerId = null;
+    let previousPointer = { x: 0, y: 0 }, pointerDownPosition = { x: 0, y: 0 }, pointerDownTime = 0;
+    let rotationVelocity = { x: 0, y: 0 }, idleSeconds = 0, autoRotate = true, hasInteracted = false, homepageInfoResetTimer = null;
+    let targetCameraZ = 3.92;
+    const minCameraZ = 3.05, maxCameraZ = 5.6;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    const DEFAULT_QUATERNION = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.18, -0.58, 0.035, 'YXZ'));
+    const textureLoader = new THREE.TextureLoader();
+    textureLoader.setCrossOrigin('anonymous');
+    function init() {
+        if (!window.THREE) { loadingState.innerHTML = '<div>Unable to load 3D globe</div>'; return; }
+        populateCountrySelect(); createScene(); createGlobe(); createMarkers(); createAmbientParticles(); bindEvents(); resize();
+        globeGroup.quaternion.copy(DEFAULT_QUATERNION);
+        clock = new THREE.Clock();
+        window.setTimeout(() => loadingState.classList.add('is-hidden'), 650);
+        animate();
+    }
+    function populateCountrySelect() {
+        COUNTRY_DATA.forEach((country,index) => {
+            const option = document.createElement('option');
+            option.value = String(index); option.textContent = country.name; countrySelect.appendChild(option);
+        });
+    }
+    function createScene() {
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(34,1,0.1,100);
+        camera.position.set(0,0,targetCameraZ); camera.lookAt(0,0,0);
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', premultipliedAlpha: true });
+        renderer.setClearColor(0x000000,0);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+        raycaster = new THREE.Raycaster(); raycaster.params.Points.threshold = 0.06; pointer = new THREE.Vector2(99,99);
+        const ambient = new THREE.AmbientLight(0x5c68ff,1.25); scene.add(ambient);
+        const keyLight = new THREE.DirectionalLight(0xffffff,2.3); keyLight.position.set(4.2,3.4,5.2); scene.add(keyLight);
+        const blueRim = new THREE.PointLight(0x0c2cfd,15,7.5,2); blueRim.position.set(-3.2,-1.0,2.5); scene.add(blueRim);
+        const cyanRim = new THREE.PointLight(0x66f7ff,9,6,2); cyanRim.position.set(2.5,2.2,-2.4); scene.add(cyanRim);
+    }
+    function createGlobe() {
+        globeGroup = new THREE.Group(); scene.add(globeGroup);
+        const earthGeometry = new THREE.SphereGeometry(1,128,128);
+        const earthMaterial = new THREE.MeshPhysicalMaterial({ color: 0x1630c7, roughness: 0.38, metalness: 0.18, clearcoat: 0.62, clearcoatRoughness: 0.22, emissive: 0x000127, emissiveIntensity: 0.48 });
+        earth = new THREE.Mesh(earthGeometry,earthMaterial); globeGroup.add(earth); loadEarthTexture(earthMaterial);
+        const gridGeometry = new THREE.SphereGeometry(1.004,64,36);
+        const gridMaterial = new THREE.MeshBasicMaterial({ color: 0x8da1ff, wireframe: true, transparent: true, opacity: 0.055, depthWrite: false, blending: THREE.AdditiveBlending });
+        gridSphere = new THREE.Mesh(gridGeometry,gridMaterial); globeGroup.add(gridSphere);
+        const atmosphereGeometry = new THREE.SphereGeometry(1.075,96,96);
+        const atmosphereMaterial = new THREE.ShaderMaterial({
+            transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
+            uniforms: { glowColor: { value: new THREE.Color(0x0c2cfd) }, viewVector: { value: camera.position } },
+            vertexShader: `
+                varying vec3 vNormal;
+                varying vec3 vPositionNormal;
+                void main() {
+                    vNormal = normalize(normalMatrix * normal);
+                    vPositionNormal = normalize((modelViewMatrix * vec4(position, 1.0)).xyz);
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }`,
+            fragmentShader: `
+                uniform vec3 glowColor;
+                varying vec3 vNormal;
+                varying vec3 vPositionNormal;
+                void main() {
+                    float intensity = pow(0.66 - dot(vNormal, -vPositionNormal), 2.5);
+                    gl_FragColor = vec4(glowColor, intensity * 0.62);
+                }`
+        });
+        atmosphere = new THREE.Mesh(atmosphereGeometry,atmosphereMaterial); globeGroup.add(atmosphere); createLatitudeRings();
+    }
+    function loadEarthTexture(material) {
+        const textureUrl = 'globe/earth-blue-marble.jpg';
+        textureLoader.load(textureUrl,texture => {
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.anisotropy = Math.min(8,renderer.capabilities.getMaxAnisotropy());
+            material.map = texture; material.color.setHex(0x7f96ff); material.needsUpdate = true;
+        },undefined,() => { material.color.setHex(0x1026c9); material.needsUpdate = true; });
+        textureLoader.load('globe/earth-topology.png',texture => {
+            texture.colorSpace = THREE.NoColorSpace; material.bumpMap = texture; material.bumpScale = 0.018; material.needsUpdate = true;
+        });
+    }
+    function createLatitudeRings() {
+        const ringMaterial = new THREE.LineBasicMaterial({ color: 0x718aff, transparent: true, opacity: 0.13, depthWrite: false, blending: THREE.AdditiveBlending });
+        [-60,-30,0,30,60].forEach(latitude => {
+            const radius = Math.cos(THREE.MathUtils.degToRad(latitude)) * 1.011;
+            const y = Math.sin(THREE.MathUtils.degToRad(latitude)) * 1.011;
+            const points = [];
+            for (let i = 0; i <= 128; i++) {
+                const angle = (i / 128) * Math.PI * 2;
+                points.push(new THREE.Vector3(Math.cos(angle) * radius,y,Math.sin(angle) * radius));
+            }
+            const geometry = new THREE.BufferGeometry().setFromPoints(points);
+            globeGroup.add(new THREE.LineLoop(geometry,ringMaterial.clone()));
+        });
+    }
+    function createMarkers() {
+        markerGroup = new THREE.Group(); globeGroup.add(markerGroup);
+        COUNTRY_DATA.forEach((country,index) => {
+            const position = latLonToVector3(country.lat,country.lon,1.035);
+            const normal = position.clone().normalize();
+            const group = new THREE.Group(); group.position.copy(position);
+            group.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
+            group.userData.countryIndex = index; group.userData.basePosition = position.clone();
+            const stemGeometry = new THREE.CylinderGeometry(0.005,0.005,0.055,8);
+            stemGeometry.rotateX(Math.PI / 2); stemGeometry.translate(0,0,0.026);
+            const stemMaterial = new THREE.MeshBasicMaterial({ color: 0x90fbff, transparent: true, opacity: 0.76, depthWrite: false });
+            const stem = new THREE.Mesh(stemGeometry,stemMaterial); group.add(stem);
+            const coreGeometry = new THREE.SphereGeometry(0.026,24,24);
+            const coreMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const core = new THREE.Mesh(coreGeometry,coreMaterial); core.position.z = 0.062; group.add(core);
+            const glowGeometry = new THREE.SpriteMaterial({ map: createGlowTexture(), color: 0x66f7ff, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending });
+            const glow = new THREE.Sprite(glowGeometry); glow.position.z = 0.061; glow.scale.set(0.18,0.18,1); group.add(glow);
+            const pulseMaterial = new THREE.MeshBasicMaterial({ color: 0x66f7ff, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+            const pulse = new THREE.Mesh(new THREE.RingGeometry(0.032,0.036,48),pulseMaterial); pulse.position.z = 0.058; group.add(pulse);
+            const hitArea = new THREE.Mesh(new THREE.SphereGeometry(isCoarsePointer ? 0.095 : 0.072,12,12),new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+            hitArea.position.z = 0.06; hitArea.userData.countryIndex = index; hitArea.userData.markerGroup = group; group.add(hitArea);
+            markerGroup.add(group); clickableMarkers.push(hitArea); markerEntries.set(index,{ group,core,glow,pulse,hitArea,country,index });
+        });
+    }
+    let sharedGlowTexture = null;
+    function createGlowTexture() {
+        if (sharedGlowTexture) return sharedGlowTexture;
+        const size = 128, glowCanvas = document.createElement('canvas'); glowCanvas.width = size; glowCanvas.height = size;
+        const context = glowCanvas.getContext('2d');
+        const gradient = context.createRadialGradient(size / 2,size / 2,0,size / 2,size / 2,size / 2);
+        gradient.addColorStop(0,'rgba(255,255,255,1)'); gradient.addColorStop(0.16,'rgba(102,247,255,.94)'); gradient.addColorStop(0.46,'rgba(12,44,253,.38)'); gradient.addColorStop(1,'rgba(0,1,205,0)');
+        context.fillStyle = gradient; context.fillRect(0,0,size,size);
+        sharedGlowTexture = new THREE.CanvasTexture(glowCanvas); sharedGlowTexture.colorSpace = THREE.SRGBColorSpace; return sharedGlowTexture;
+    }
+    function createAmbientParticles() {
+        starGroup = new THREE.Group(); scene.add(starGroup);
+        const count = window.innerWidth < 600 ? 75 : 145;
+        const positions = new Float32Array(count * 3), sizes = new Float32Array(count);
+        for (let i = 0; i < count; i++) {
+            const radius = 1.26 + Math.random() * 0.52, theta = Math.random() * Math.PI * 2, phi = Math.acos(2 * Math.random() - 1);
+            positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta); positions[i * 3 + 1] = radius * Math.cos(phi); positions[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta); sizes[i] = 0.5 + Math.random();
+        }
+        const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position',new THREE.BufferAttribute(positions,3)); geometry.setAttribute('aSize',new THREE.BufferAttribute(sizes,1));
+        const material = new THREE.PointsMaterial({ color: 0x9fc8ff, size: 0.012, transparent: true, opacity: 0.43, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+        starGroup.add(new THREE.Points(geometry,material));
+    }
+    function latLonToVector3(lat,lon,radius) {
+        const phi = THREE.MathUtils.degToRad(90 - lat), theta = THREE.MathUtils.degToRad(lon + 180);
+        return new THREE.Vector3(-radius * Math.sin(phi) * Math.cos(theta),radius * Math.cos(phi),radius * Math.sin(phi) * Math.sin(theta));
+    }
+    function bindEvents() {
+        window.addEventListener('resize',resize,{ passive: true });
+        canvas.addEventListener('pointerdown',onPointerDown); canvas.addEventListener('pointermove',onPointerMove); canvas.addEventListener('pointerup',onPointerUp);
+        canvas.addEventListener('pointercancel',onPointerCancel); canvas.addEventListener('pointerleave',onPointerLeave);
+         canvas.addEventListener('keydown',onCanvasKeyDown);
+        countrySelect.addEventListener('change',() => { if (countrySelect.value === '') { clearSelection(true); return; } selectCountry(Number(countrySelect.value),true); });
+        resetButton.addEventListener('click',resetView); closeCardButton.addEventListener('click',() => clearSelection(true));
+        if (homepageInfo) {
+            homepageInfo.addEventListener('pointermove',onHomepageInfoPointerMove);
+            homepageInfo.addEventListener('pointerleave',resetHomepageInfoTilt); homepageInfo.addEventListener('pointercancel',resetHomepageInfoTilt);
+            homepageInfo.addEventListener('click',onHomepageInfoActivate);
+            homepageInfo.addEventListener('keydown',event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onHomepageInfoActivate(event); } });
+        }
+        document.addEventListener('visibilitychange',() => { if (!document.hidden && clock) clock.getDelta(); });
+    }
+    function onHomepageInfoPointerMove(event) {
+        if (!homepageInfo || reducedMotion || event.pointerType === 'touch') return;
+        const rect = homepageInfo.getBoundingClientRect();
+        const localX = THREE.MathUtils.clamp((event.clientX - rect.left) / rect.width,0,1), localY = THREE.MathUtils.clamp((event.clientY - rect.top) / rect.height,0,1);
+        const rotateY = (localX - 0.5) * 7.5, rotateX = (0.5 - localY) * 5.5;
+        homepageInfo.style.setProperty('--card-rotate-x',`${rotateX.toFixed(2)}deg`); homepageInfo.style.setProperty('--card-rotate-y',`${rotateY.toFixed(2)}deg`);
+        homepageInfo.style.setProperty('--spot-x',`${(localX * 100).toFixed(1)}%`); homepageInfo.style.setProperty('--spot-y',`${(localY * 100).toFixed(1)}%`);
+    }
+    function resetHomepageInfoTilt() {
+        if (!homepageInfo) return;
+        homepageInfo.style.setProperty('--card-rotate-x','0deg'); homepageInfo.style.setProperty('--card-rotate-y','0deg'); homepageInfo.style.setProperty('--spot-x','50%'); homepageInfo.style.setProperty('--spot-y','50%');
+    }
+    function onHomepageInfoActivate(event) {
+        if (!homepageInfo) return;
+        const rect = homepageInfo.getBoundingClientRect();
+        const hasPointerPosition = typeof event.clientX === 'number' && typeof event.clientY === 'number' && event.clientX !== 0 && event.clientY !== 0;
+        const rippleX = hasPointerPosition ? event.clientX - rect.left : rect.width * 0.5, rippleY = hasPointerPosition ? event.clientY - rect.top : rect.height * 0.5;
+        if (!reducedMotion) {
+            const ripple = document.createElement('span'); ripple.className = 'homepage-info__ripple'; ripple.style.left = `${rippleX}px`; ripple.style.top = `${rippleY}px`; homepageInfo.appendChild(ripple); window.setTimeout(() => ripple.remove(),760);
+        }
+        homepageInfo.classList.remove('is-active'); void homepageInfo.offsetWidth; homepageInfo.classList.add('is-active');
+        window.clearTimeout(homepageInfoResetTimer); homepageInfoResetTimer = window.setTimeout(() => homepageInfo.classList.remove('is-active'),reducedMotion ? 40 : 1100);
+        recordInteraction(); cancelFocus(); selectedMarker = null; countrySelect.value = ''; card.classList.remove('is-visible'); card.setAttribute('aria-hidden','true'); homepageInfo.classList.remove('is-obscured');
+        if (!reducedMotion) {
+            rotationVelocity.y = 0.055; rotationVelocity.x = -0.006; targetCameraZ = Math.max(minCameraZ + 0.1,3.55);
+            window.setTimeout(() => { if (!selectedMarker) targetCameraZ = 3.92; },900);
+        } else globeGroup.rotateOnWorldAxis(new THREE.Vector3(0,1,0),0.28);
+    }
+    function onPointerDown(event) {
+        if (event.button !== undefined && event.button !== 0) return;
+        canvas.setPointerCapture?.(event.pointerId); activePointerId = event.pointerId; pointerDown = true; isDragging = true; hasDragged = false; pointerDownTime = performance.now();
+        previousPointer.x = event.clientX; previousPointer.y = event.clientY; pointerDownPosition.x = event.clientX; pointerDownPosition.y = event.clientY;
+        rotationVelocity.x = 0; rotationVelocity.y = 0; canvas.classList.add('is-dragging'); recordInteraction();
+    }
+    function onPointerMove(event) {
+        updatePointer(event);
+        if (!pointerDown || (activePointerId !== null && event.pointerId !== activePointerId)) { if (!isCoarsePointer) updateHover(); return; }
+        const dx = event.clientX - previousPointer.x, dy = event.clientY - previousPointer.y;
+        const totalDistance = Math.hypot(event.clientX - pointerDownPosition.x,event.clientY - pointerDownPosition.y);
+        if (totalDistance > 4) hasDragged = true;
+        if (hasDragged) {
+            cancelFocus(); const rotateScale = 0.0045;
+            const horizontal = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),dx * rotateScale);
+            const rightAxis = new THREE.Vector3(1,0,0).applyQuaternion(globeGroup.quaternion.clone().invert());
+            const vertical = new THREE.Quaternion().setFromAxisAngle(rightAxis,dy * rotateScale);
+            globeGroup.quaternion.premultiply(horizontal).multiply(vertical).normalize(); rotationVelocity.y = dx * rotateScale; rotationVelocity.x = dy * rotateScale; hideHoverLabel();
+        }
+        previousPointer.x = event.clientX; previousPointer.y = event.clientY;
+    }
+    function onPointerUp(event) {
+        if (activePointerId !== null && event.pointerId !== activePointerId) return;
+        const clickDuration = performance.now() - pointerDownTime, wasClick = !hasDragged && clickDuration < 550;
+        pointerDown = false; isDragging = false; activePointerId = null; canvas.classList.remove('is-dragging'); canvas.releasePointerCapture?.(event.pointerId); updatePointer(event); if (wasClick) handleMarkerClick();
+    }
+    function onPointerCancel(event) { pointerDown = false; isDragging = false; activePointerId = null; canvas.classList.remove('is-dragging'); canvas.releasePointerCapture?.(event.pointerId); }
+    function onPointerLeave() { if (!pointerDown) { hideHoverLabel(); setHoveredMarker(null); } }
+    function updatePointer(event) {
+        const rect = canvas.getBoundingClientRect(); pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1; pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    }
+    function updateHover() {
+        if (isDragging || isFocusing) return;
+        const hit = getVisibleMarkerHit();
+        if (!hit) { setHoveredMarker(null); hideHoverLabel(); return; }
+        const entry = markerEntries.get(hit.object.userData.countryIndex); if (!entry) return; setHoveredMarker(entry); positionHoverLabel(entry);
+    }
+    function handleMarkerClick() {
+        const hit = getVisibleMarkerHit(); if (!hit) { if (selectedMarker) clearSelection(true); return; } selectCountry(hit.object.userData.countryIndex,true);
+    }
+    function getVisibleMarkerHit() {
+        raycaster.setFromCamera(pointer,camera); const hits = raycaster.intersectObjects(clickableMarkers,false);
+        for (const hit of hits) {
+            const entry = markerEntries.get(hit.object.userData.countryIndex); if (!entry) continue;
+            const worldPosition = new THREE.Vector3(); entry.group.getWorldPosition(worldPosition);
+            const worldNormal = worldPosition.clone().normalize(), toCamera = camera.position.clone().sub(worldPosition).normalize();
+            if (worldNormal.dot(toCamera) > -0.02) return hit;
+        }
+        return null;
+    }
+    function setHoveredMarker(entry) { if (hoveredMarker === entry) return; hoveredMarker = entry; document.body.style.cursor = entry ? 'pointer' : ''; }
+    function positionHoverLabel(entry) {
+        const position = new THREE.Vector3(); entry.core.getWorldPosition(position); position.project(camera);
+        const shellRect = shell.getBoundingClientRect(), canvasRect = canvas.getBoundingClientRect();
+        const x = (canvasRect.left - shellRect.left) + (position.x * 0.5 + 0.5) * canvasRect.width;
+        const y = (canvasRect.top - shellRect.top) + (-position.y * 0.5 + 0.5) * canvasRect.height;
+        hoverLabel.textContent = entry.country.name; hoverLabel.style.transform = `translate(${x}px, ${y}px) translate(-50%, -145%)`; hoverLabel.classList.add('is-visible');
+    }
+    function hideHoverLabel() { hoverLabel.classList.remove('is-visible'); }
+    function selectCountry(index,revealCard) {
+        const entry = markerEntries.get(index); if (!entry) return;
+        selectedMarker = entry; countrySelect.value = String(index); hideHoverLabel(); setHoveredMarker(null); recordInteraction(); if (revealCard) showCountryCard(entry.country); focusCountry(entry);
+    }
+    function showCountryCard(country) {
+        countryName.textContent = country.name;
+        countryDate.textContent = country.date;
+        countryDescription.textContent = country.description;
+        countryFollow.textContent = country.follow;
+        card.querySelector('.eyebrow').textContent = `${country.year || 2026} Competition`;
+        card.classList.add('is-visible'); card.setAttribute('aria-hidden','false'); homepageInfo?.classList.add('is-obscured');
+    }
+    function focusCountry(entry) {
+        const localDirection = entry.group.userData.basePosition.clone().normalize();
+        const targetDirection = window.innerWidth > 900 ? new THREE.Vector3(-0.28,0.03,0.96).normalize() : new THREE.Vector3(0,0.18,0.984).normalize();
+        targetQuaternion = new THREE.Quaternion().setFromUnitVectors(localDirection,targetDirection);
+        focusStartQuaternion = globeGroup.quaternion.clone(); focusProgress = 0; isFocusing = true; rotationVelocity.x = 0; rotationVelocity.y = 0; autoRotate = false;
+    }
+    function cancelFocus() { if (!isFocusing) return; isFocusing = false; targetQuaternion = null; }
+    function clearSelection(animateBack) {
+        selectedMarker = null; countrySelect.value = ''; card.classList.remove('is-visible'); card.setAttribute('aria-hidden','true'); homepageInfo?.classList.remove('is-obscured'); recordInteraction();
+        if (animateBack) { focusStartQuaternion = globeGroup.quaternion.clone(); targetQuaternion = DEFAULT_QUATERNION.clone(); focusProgress = 0; isFocusing = true; }
+        window.setTimeout(() => { if (!selectedMarker) autoRotate = true; },reducedMotion ? 0 : 850);
+    }
+    function resetView() {
+        selectedMarker = null; countrySelect.value = ''; card.classList.remove('is-visible'); card.setAttribute('aria-hidden','true'); homepageInfo?.classList.remove('is-obscured'); targetCameraZ = 3.92;
+        focusStartQuaternion = globeGroup.quaternion.clone(); targetQuaternion = DEFAULT_QUATERNION.clone(); focusProgress = 0; isFocusing = true; rotationVelocity.x = 0; rotationVelocity.y = 0; recordInteraction();
+        window.setTimeout(() => { if (!selectedMarker) autoRotate = true; },reducedMotion ? 0 : 850);
+    }
+    function onWheel(event) { event.preventDefault(); targetCameraZ = THREE.MathUtils.clamp(targetCameraZ + event.deltaY * 0.0014,minCameraZ,maxCameraZ); recordInteraction(); }
+    function onCanvasKeyDown(event) {
+        const step = event.shiftKey ? 0.18 : 0.09; let handled = true;
+        if (event.key === 'ArrowLeft') globeGroup.rotateOnWorldAxis(new THREE.Vector3(0,1,0),step);
+        else if (event.key === 'ArrowRight') globeGroup.rotateOnWorldAxis(new THREE.Vector3(0,1,0),-step);
+        else if (event.key === 'ArrowUp') globeGroup.rotateX(step);
+        else if (event.key === 'ArrowDown') globeGroup.rotateX(-step);
+        else if (event.key === '+' || event.key === '=') targetCameraZ = Math.max(minCameraZ,targetCameraZ - 0.2);
+        else if (event.key === '-' || event.key === '_') targetCameraZ = Math.min(maxCameraZ,targetCameraZ + 0.2);
+        else if (event.key === 'Escape') clearSelection(true);
+        else handled = false;
+        if (handled) { event.preventDefault(); cancelFocus(); recordInteraction(); }
+    }
+    function recordInteraction() { idleSeconds = 0; hasInteracted = true; interactionHint.classList.add('is-hidden'); }
+    function updateFocus(delta) {
+        if (!isFocusing || !targetQuaternion || !focusStartQuaternion) return;
+        focusProgress = Math.min(1,focusProgress + delta * (reducedMotion ? 50 : 1.35));
+        const eased = 1 - Math.pow(1 - focusProgress,4); globeGroup.quaternion.slerpQuaternions(focusStartQuaternion,targetQuaternion,eased);
+        if (focusProgress >= 1) { globeGroup.quaternion.copy(targetQuaternion); isFocusing = false; targetQuaternion = null; }
+    }
+    function updateMarkerAnimation(elapsed) {
+        markerEntries.forEach(entry => {
+            const isSelected = selectedMarker === entry, isHovered = hoveredMarker === entry, stagger = entry.index * 0.61;
+            const wave = (Math.sin(elapsed * 2.15 + stagger) + 1) * 0.5, selectedWave = (Math.sin(elapsed * 3.2) + 1) * 0.5;
+            const pulseScale = isSelected ? 1.5 + selectedWave * 1.25 : isHovered ? 1.28 + wave * 0.68 : 1 + wave * 0.76;
+            entry.pulse.scale.setScalar(pulseScale);
+            entry.pulse.material.opacity = isSelected ? 0.72 - selectedWave * 0.2 : isHovered ? 0.48 - wave * 0.12 : 0.30 - wave * 0.16;
+            const coreScale = isSelected ? 1.5 : isHovered ? 1.26 : 1;
+            entry.core.scale.lerp(new THREE.Vector3(coreScale,coreScale,coreScale),0.16);
+            const glowScale = isSelected ? 0.30 : isHovered ? 0.235 : 0.18 + wave * 0.025;
+            entry.glow.scale.lerp(new THREE.Vector3(glowScale,glowScale,1),0.13); entry.glow.material.opacity = isSelected ? 1 : isHovered ? 0.96 : 0.72 + wave * 0.18;
+        });
+    }
+    function updateMarkerVisibility() {
+        markerEntries.forEach(entry => {
+            const worldPosition = new THREE.Vector3(); entry.group.getWorldPosition(worldPosition);
+            const worldNormal = worldPosition.clone().normalize(), toCamera = camera.position.clone().sub(worldPosition).normalize();
+            const facing = worldNormal.dot(toCamera), opacityFactor = THREE.MathUtils.smoothstep(facing,-0.12,0.25), baseOpacity = Math.max(0.08,opacityFactor);
+            entry.group.visible = facing > -0.33; entry.core.material.opacity = baseOpacity; entry.core.material.transparent = baseOpacity < 0.99; entry.glow.material.opacity *= baseOpacity; entry.pulse.material.opacity *= baseOpacity;
+        });
+    }
+    function resize() {
+        const rect = canvas.getBoundingClientRect(), width = Math.max(1,Math.round(rect.width)), height = Math.max(1,Math.round(rect.height));
+        renderer.setSize(width,height,false); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,width < 700 ? 1.65 : 2));
+        camera.aspect = width / height; camera.fov = width < 580 ? 42 : width < 900 ? 38 : 34; camera.updateProjectionMatrix(); if (selectedMarker) focusCountry(selectedMarker);
+    }
+    function animate() {
+        requestAnimationFrame(animate);
+        const delta = Math.min(clock.getDelta(),0.05), elapsed = clock.elapsedTime; idleSeconds += delta;
+        if (!pointerDown && !isFocusing) {
+            if (Math.abs(rotationVelocity.y) > 0.00002 || Math.abs(rotationVelocity.x) > 0.00002) {
+                const horizontal = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),rotationVelocity.y);
+                const localRight = new THREE.Vector3(1,0,0).applyQuaternion(globeGroup.quaternion.clone().invert());
+                const vertical = new THREE.Quaternion().setFromAxisAngle(localRight,rotationVelocity.x);
+                globeGroup.quaternion.premultiply(horizontal).multiply(vertical).normalize(); rotationVelocity.y *= Math.pow(0.88,delta * 60); rotationVelocity.x *= Math.pow(0.88,delta * 60);
+            } else if (autoRotate && !selectedMarker && !reducedMotion) globeGroup.rotateOnWorldAxis(new THREE.Vector3(0,1,0),delta * 0.105);
+        }
+        if (hasInteracted && idleSeconds > 7.5 && !selectedMarker && !pointerDown) autoRotate = true;
+        updateFocus(delta); updateMarkerAnimation(elapsed); updateMarkerVisibility();
+        camera.position.z += (targetCameraZ - camera.position.z) * Math.min(1,delta * 7.5); camera.lookAt(0,0,0);
+        if (starGroup && !reducedMotion) { starGroup.rotation.y -= delta * 0.018; starGroup.rotation.x = Math.sin(elapsed * 0.11) * 0.018; }
+        if (gridSphere && !reducedMotion) gridSphere.rotation.y += delta * 0.015;
+        if (hoveredMarker && !isDragging && !isCoarsePointer) positionHoverLabel(hoveredMarker);
+        renderer.render(scene,camera);
+    }
+    init();
+})();
+</script>
+<script>{
+  const sel = document.getElementById('country-select');
+  const wrap = sel && sel.closest('.select-wrap');
+  if (sel && wrap && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const list = document.createElement('div');
+    list.className = 'cc-list'; list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Choose a country');
+    wrap.appendChild(list);
+    const close = () => { list.classList.remove('open'); wrap.classList.remove('cc-open'); };
+    const open = () => {
+      list.innerHTML = '';
+      [...sel.options].filter(o => o.value !== '').forEach(o => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('role', 'option');
+        b.setAttribute('aria-selected', String(o.value === sel.value));
+        b.textContent = o.textContent;
+        b.addEventListener('click', () => {
+          sel.value = o.value;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+          close(); sel.focus();
+        });
+        list.appendChild(b);
+      });
+      list.classList.add('open'); wrap.classList.add('cc-open');
+      (list.querySelector('[aria-selected=true]') || list.firstChild)?.focus({ preventScroll: true });
+    };
+    sel.addEventListener('mousedown', e => { e.preventDefault(); list.classList.contains('open') ? close() : open(); });
+    sel.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    list.addEventListener('keydown', e => {
+      const items = [...list.children], i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[Math.min(i + 1, items.length - 1)]?.focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); items[Math.max(i - 1, 0)]?.focus(); }
+      if (e.key === 'Escape') { close(); sel.focus(); }
+    });
+    document.addEventListener('mousedown', e => { if (!wrap.contains(e.target)) close(); });
+  }
+}
+</script></body>
+</html>
+
+        <script type="module">
+            let height = 0
+
+            function sendEmbedHeight() {
+                window.parent.postMessage({
+                    embedHeight: height
+                }, "*")
+            }
+
+            const observer = new ResizeObserver((entries) => {
+                if (entries.length !== 1) return
+                const entry = entries[0]
+                if (entry.target !== document.body) return
+
+                height = entry.contentRect.height
+                sendEmbedHeight()
+            })
+
+            observer.observe(document.body)
+
+            window.addEventListener("message", (event) => {
+                if (event.source !== window.parent) return
+                if (event.data !== "getEmbedHeight") return
+                sendEmbedHeight()
+            })
+        </script>
+    <body>
+</html>

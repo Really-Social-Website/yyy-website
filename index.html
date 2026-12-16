@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Young Chef Young Waiter Young Mixologist</title>
+<meta name="claude:search" content="Rebuilt preview of the World Young Chef Young Waiter Young Mixologist competition website: electric-blue pages with bold Montserrat headings, event photography, country entry pages and competition guidelines.">
+<meta name="description" content="The world’s leading competition for young hospitality talent – chefs, waiters and mixologists aged 28 and under.">
+<meta property="og:image" content="img/aMCJ8yBrAaC3sK0NkWPkt4ZywKU.png">
+<link rel="icon" href="img/WZwOToe5LrxVgF0lytiReYnd7E.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.hero{position:relative;height:calc(100svh - 64px);min-height:560px;max-height:940px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center;background:#05062a}
+.hero .poster{position:absolute;inset:0;background:center/cover no-repeat}
+.hero .vimeo iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.hero .in{position:relative;z-index:1;padding:24px}
+.hero h1{font-weight:700;font-size:clamp(30px,3.4vw,46px);line-height:1.15;max-width:860px;margin:0 auto 18px}
+.hero .sub{font-weight:700;font-size:clamp(18px,1.8vw,24px);margin-bottom:44px}
+.globe{background:#01031a;display:flex;justify-content:center;padding:56px 0 0}
+.globe iframe{width:100%;height:min(800px,calc(56.25vw + 64px));border:0;display:block}
+.emp{background:#0a0fd0 url(img/rA7EgTqJED7klk8DkWCI94yKo.png) center/cover;color:#fff;padding:110px 0 120px}
+.emp .row{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.emp h2{color:var(--cyan);font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.12;margin-bottom:34px;max-width:700px}
+.emp .row p{font-size:17px;max-width:600px;margin-bottom:18px}
+.emp .mark{justify-self:center;width:min(100%,330px)}
+.emp .lead{text-align:center;font-weight:700;font-size:clamp(17px,1.6vw,21px);max-width:900px;margin:80px auto 50px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 48px;max-width:1080px;margin:0 auto}
+.card{position:relative;display:block;text-decoration:none;color:#fff;padding:0 0 70px 0}
+.card img{width:100%;aspect-ratio:1;object-fit:cover}
+.card .tag{position:absolute;left:-18px;bottom:0;width:62%;aspect-ratio:1;background:var(--blue2);padding:22px 20px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s}
+.card:hover .tag{transform:translateY(-6px)}
+.card .tag b{font-weight:900;font-size:17px;line-height:1.15}
+.card .tag span{font-weight:900;font-size:12px;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.card .tag svg{width:18px;height:18px}
+.heston{padding:110px 0}
+.heston .row{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:60px;align-items:center;max-width:1080px;margin:0 auto;position:relative}
+.heston .ph{position:relative}
+.heston .ph::before{content:"";position:absolute;left:-28px;top:-28px;width:90px;height:90px;background:var(--blue)}
+.heston .ph img{position:relative;width:100%;aspect-ratio:1/1;object-fit:cover}
+.heston blockquote{margin:0;font-size:17px;line-height:1.6}
+.heston blockquote p{margin-bottom:16px}
+.heston cite{display:block;font-style:normal;font-weight:700;color:var(--blue);font-size:20px;margin-top:10px}
+.heston .sq{position:absolute;right:0;bottom:-70px;width:90px;height:90px;background:var(--blue)}
+.about{padding:40px 0 110px}
+.about h2{color:var(--blue);font-weight:800;font-size:clamp(56px,7vw,96px);line-height:1;margin-bottom:60px}
+.about .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:70px;align-items:start;margin-bottom:80px}
+.about h3{color:var(--grey);font-weight:800;font-size:clamp(28px,3vw,40px);margin-bottom:24px}
+.about p{font-size:17px;margin-bottom:18px;max-width:560px}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.voices{background:var(--blue);color:#fff;padding:110px 0 130px}
+.voices h2{font-weight:800;font-size:clamp(56px,7.5vw,104px);line-height:1;margin-bottom:28px}
+.voices .ind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:start;margin-bottom:110px}
+.voices h3{color:var(--cyan);font-weight:800;font-size:clamp(32px,4vw,52px);line-height:1.05;margin-bottom:26px}
+.voices .ind p{font-size:17px;margin-bottom:18px}
+.voices .ind img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-top:70px}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.q{background:#fff;color:var(--blue);padding:56px 48px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between}
+.q:nth-child(2),.q:nth-child(3){background:var(--cyan)}
+.q p{font-size:clamp(18px,1.7vw,22px);font-weight:500;line-height:1.35;margin-bottom:28px}
+.q small{font-size:14px;font-weight:500;line-height:1.5;display:block}
+@media(max-width:900px){
+ .globe iframe{height:min(760px,120vw)}
+ .emp .row,.heston .row,.about .row,.voices .ind{grid-template-columns:1fr}
+ .emp .mark{width:200px}
+ .cards{grid-template-columns:1fr;max-width:340px}
+ .quotes{grid-template-columns:1fr}
+ .q:nth-child(2){background:var(--cyan)}.q:nth-child(3){background:#fff}.q:nth-child(4){background:var(--cyan)}
+ .voices .ind img{margin-top:0}
+ .q{padding:34px 26px;min-height:0}
+ .heston .sq{display:none}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="top">
+ <div class="wrap">
+  <a class="logo" href="index.html" aria-label="Home"><img src="img/Ehp68Pd3NQV209Z61MUM2bivcg.png" alt="YYY" width="41" height="46"></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul>
+   <li><a href="index.html">HOME</a></li>
+   <li class="cat"><button aria-haspopup="true">CATEGORIES</button>
+    <div class="drop"><a href="youngchef.html">Young Chef</a><a href="youngwaiter.html">Young Waiter</a><a href="youngmixologist.html">Young Mixologist</a></div></li>
+   <li><a href="worldfinals.html">WORLD FINALS</a></li>
+   <li><a href="index.html#about-us">ABOUT US</a></li>
+   <li class="cat ent"><a class="enter" href="enternow.html" aria-haspopup="true">ENTER NOW</a>
+    <div class="drop"><a href="england.html">England</a><a href="scotland.html">Scotland</a><a href="wales.html">Wales</a><a href="cayman.html">Cayman Islands</a><a href="monaco.html">Monaco</a><a href="malta.html">Malta</a><a href="azerbaijan.html">Azerbaijan</a><a href="hongkong.html">Hong Kong</a><a href="usa.html">USA</a><a href="dubai.html">Dubai</a><a href="singapore.html">Singapore</a><a href="india.html">India</a><a href="malaysia.html">Malaysia</a></div></li>
+  </ul>
+  <span class="spacer"></span>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="poster" style="background-image:url(img/vimeo-1191979410.jpg)"></div>
+ <div class="vimeo" data-vimeo="1191979410" data-title="Competition highlights"></div>
+ <div class="in">
+  <h1>The World’s Leading Competition for Young Hospitality Talent.</h1>
+  <p class="sub">Enter Now. Elevate Everything.</p>
+  <a class="btn big" href="enternow.html">Enter Now <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 16h13M17 10.5 22.5 16 17 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ </div>
+</section>
+
+<section class="globe"><iframe src="globe.html" title="Interactive globe of 2026 competition locations" loading="lazy"></iframe></section>
+
+<section class="emp">
+ <div class="wrap">
+  <div class="row">
+   <div>
+    <h2>EMPOWERING FUTURE HOSPITALITY LEADERS. DRIVING GLOBAL CHANGE.</h2>
+    <p>World Young Chef Young Waiter Young Mixologist competition is where the world’s most exciting emerging talent come to compete, connect, and redefine the future of hospitality.</p>
+    <p>Created by past winners and industry leaders, it brings together the next generation for a unique mix of competition, cultural exchange, mentorship, and career-defining opportunity. Backed by world-class brands, Michelin- recognised pioneers and influential policymakers, it opens doors across the global stage.</p>
+   </div>
+   <img class="mark" src="img/hPzRz55ig694prSAmAqGvrr7LM.png" alt="YYY, established 1979">
+  </div>
+  <p class="lead">First established in 1979 the competition now spans 12 countries - with finalists battling it out across three core categories:</p>
+  <div class="cards"><a class="card" href="youngchef.html"><img src="img/s9Kkr3Cs0ClEvTzVJu6IUenvOs.jpg" alt="Young Chef" loading="lazy"><span class="tag"><b>YOUNG CHEF</b><span>FIND OUT MORE <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 16h13M17 10.5 22.5 16 17 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><a class="card" href="youngwaiter.html"><img src="img/N6wIq3ihr5A6Z0IVKYm7skl8.jpg" alt="Young Waiter" loading="lazy"><span class="tag"><b>YOUNG WAITER</b><span>FIND OUT MORE <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 16h13M17 10.5 22.5 16 17 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><a class="card" href="youngmixologist.html"><img src="img/oBboMhFOwrCPadWGrCYRb4zkVfk.jpg" alt="Young Mixologist" loading="lazy"><span class="tag"><b>YOUNG MIXOLOGIST</b><span>FIND OUT MORE <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 16h13M17 10.5 22.5 16 17 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div>
+ </div>
+</section>
+
+<section class="heston">
+ <div class="wrap">
+  <div class="row">
+   <div class="ph"><img src="img/Bzg3nowylZ5sol2DkcsDwf7lTUY.png" alt="Heston Blumenthal" loading="lazy"></div>
+   <blockquote>
+    <p>“I’m a fan of the World Young Chef Young Waiter Young Mixologist Compeition, and it’s an incredible initiative. It nurtures, encourages and rewards the next generation of chefs, waiters and mixologists — inspiring the creativity, commitment and continuity our industry depends on.</p>
+    <p>What we do in hospitality has the power to bring people together and feed not just bodies, but imaginations. Competitions like this ensure that spirit continues to thrive.”</p>
+    <cite>HESTON BLUMENTHAL</cite>
+   </blockquote>
+   <span class="sq"></span>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about-us">
+ <div class="wrap">
+  <h2>ABOUT US</h2>
+  <div class="row">
+   <div>
+    <h3>THE COMPETITION</h3>
+    <p>World Young Chef Young Waiter Young Mixologist brings together the world’s most promising chefs, waiters and mixologists under 28, each competing to perform at the highest level of their craft.</p>
+    <p>The journey begins at a national level, where countries host their own finals to identify their strongest teams. Those winners then progress to the World Final - staged in one of the great food capitals of the world.</p>
+    <p>Most recently, this took place in London in March 2026, where talent, skill and ambition meet on a truly global stage.</p>
+   </div>
+   <img src="img/dsXAujWtSHAQ7AITT26BGN48uw.jpg" alt="Young chef plating at the World Final" loading="lazy">
+  </div>
+  <div class="row">
+   <div>
+    <h3>THE HISTORY</h3>
+    <p>Originally established in 1979 to champion hospitality as a respected and rewarding profession, the competition quickly became a benchmark for emerging talent.</p>
+    <p>Today, World Young Chef Young Waiter Young Mixologist blends heritage with a modern, global outlook — continuing its mission to discover, develop and elevate the next generation of hospitality leaders.</p>
+   </div>
+   <img src="img/he1Qor6qdgxN44WTYh3cu65PQM.jpg" alt="Competitors at the World Final" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section class="voices">
+ <div class="wrap">
+  <h2>VOICES…</h2>
+  <div class="ind">
+   <div>
+    <h3>FROM THE INDUSTRY</h3>
+    <p>World Young Chef Young Waiter Young Mixologist brings together the world’s most promising chefs, waiters and mixologists under 28, each competing to perform at the highest level of their craft.</p>
+    <p>The journey begins at a national level, where countries host their own finals to identify their strongest teams. Those winners then progress to the World Final - staged in one of the great food capitals of the world.</p>
+    <p>Most recently, this took place in London in March 2026, where talent, skill and ambition meet on a truly global stage</p>
+   </div>
+   <img src="img/7Q5qhc0rzlahWKIcryUPFFlVHOE.jpg" alt="Award winners on stage" loading="lazy">
+  </div>
+  <h3>FROM THE<br>COMPETITORS</h3>
+  <div class="quotes"><figure class="q"><p>“Walking into the World Final, you realise you’re not just representing yourself - you’re representing your country. It pushes you to a completely different level.”</p><small>Clara Germain<br>Chef, Monaco<br>Silver, World Finals 2025</small></figure><figure class="q"><p>“It’s the first time in my career I felt truly seen. The feedback, the pressure, the people - it changes how you think about what you’re capable of.”</p><small>Amber Rissmann<br>Chef, Scotland<br>Bronze, World Finals 2025</small></figure><figure class="q"><p>“You build relationships here that stay with you long after the competition. It’s not just about competing - it’s about becoming part of something bigger.”</p><small>Austin Steed<br>Waiter, USA<br>Gold, World Finals 2025</small></figure><figure class="q"><p>“The standard is incredibly high, but that’s what makes it so exciting. You leave sharper, more confident, and more ambitious than when you arrived.”</p><small>Mitchell Coriell<br>Mixologist, USA<br>Gold, World Finals 2025</small></figure></div>
+ </div>
+</section>
+</main>
+<footer class="foot">
+ <div class="wrap">
+  <div class="top">
+   <a class="mark" href="index.html"><img src="img/hPzRz55ig694prSAmAqGvrr7LM.png" alt="Young Chef Young Waiter Young Mixologist, established 1979"></a>
+   <div class="contact">
+    <p><a href="mailto:info@youngchefyoungwaiter.com">info@youngchefyoungwaiter.com</a></p>
+    <div class="social">
+     <a href="https://www.linkedin.com/company/world-young-chef-waiter-mixologist/" aria-label="LinkedIn"><img src="img/ucmQ089HssHChGT7hA6UQNPyvdc.png" alt=""></a>
+     <a href="https://www.facebook.com/youngchefyoungwaiter/" aria-label="Facebook"><img src="img/cxWm6mOOL7yFwW3iKXSLqEz52E.png" alt=""></a>
+     <a href="https://www.instagram.com/worldycyw/" aria-label="Instagram"><img src="img/mNlCexoVvBlSBQv7QNqGv60M9lE.png" alt=""></a>
+    </div>
+   </div>
+   <nav class="links">
+    <a href="entryguidelines.html">ENTRY GUIDELINES</a>
+    <a href="terms-conditions.html">TERMS &amp; CONDITIONS</a>
+    <a href="privacy-policy.html">PRIVACY POLICY</a>
+    <a href="faqs.html">FAQs</a>
+   </nav>
+  </div>
+  <hr>
+  <div class="bottom">
+   <div><p>© 2026 Young Chef Young Waiter Young Mixologist. All rights reserved.</p>
+   <p><a href="privacy-policy.html">Privacy Policy</a> . <a href="terms-conditions.html">Terms &amp; Conditions</a></p></div>
+   <a class="powered" href="https://www.reallysocial.media/">Powered by: <img src="img/4fVkiSB5iAbUl0ykBG3BDSi3dY.png" alt="Really Social"></a>
+  </div>
+ </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
